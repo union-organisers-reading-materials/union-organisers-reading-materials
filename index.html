@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>香港職工會聯盟歷史文獻庫 | HKCTU Archives</title>
+    <title>工運組織者讀物 | Labour Movement Activists Reading Materials</title>
     <style>
         :root {
             --primary: #b91c1c;
@@ -73,4 +73,296 @@
             border-color: var(--primary);
         }
         main {
-            max-
+            max-width: 900px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+        .controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        .section-title {
+            margin: 0;
+            font-size: 1.4rem;
+            border-left: 4px solid var(--primary);
+            padding-left: 0.75rem;
+        }
+        .search-box {
+            padding: 0.5rem 0.85rem;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-size: 0.95rem;
+            width: 260px;
+            max-width: 100%;
+        }
+        .doc-item {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            padding: 1.25rem;
+            margin-bottom: 1rem;
+            border-radius: 8px;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+        }
+        .doc-meta {
+            display: flex;
+            gap: 0.75rem;
+            align-items: center;
+            margin-bottom: 0.4rem;
+            font-size: 0.85rem;
+            color: var(--muted);
+        }
+        .badge {
+            background: #fee2e2;
+            color: var(--primary-dark);
+            padding: 0.15rem 0.55rem;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+        .doc-title {
+            font-size: 1.15rem;
+            font-weight: bold;
+            margin-bottom: 0.4rem;
+        }
+        .doc-desc {
+            margin: 0 0 1rem 0;
+            color: #475569;
+            font-size: 0.95rem;
+        }
+        .btn {
+            display: inline-block;
+            padding: 0.45rem 1rem;
+            background: var(--primary);
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+        .btn:hover {
+            background: var(--primary-dark);
+        }
+        .empty-state {
+            text-align: center;
+            padding: 3rem 1rem;
+            color: var(--muted);
+            display: none;
+        }
+        footer {
+            background-color: #f1f5f9;
+            color: #475569;
+            font-size: 0.85rem;
+            border-top: 1px solid var(--border);
+            margin-top: 3rem;
+            padding: 2rem 1rem;
+        }
+        .footer-content {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        .disclaimer-title {
+            font-weight: bold;
+            color: var(--text);
+            margin: 0 0 0.6rem 0;
+            font-size: 0.95rem;
+        }
+        .disclaimer-text {
+            margin: 0 0 0.75rem 0;
+        }
+        .disclaimer-text:last-child {
+            margin-bottom: 0;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>工運組織者讀物</h1>
+    <p>保存香港及亞洲勞工運動史料，供工會組織者、行動者及公眾免費查閱</p>
+</header>
+
+<nav aria-label="文獻分類導覽">
+    <div class="nav-container" id="nav-menu">
+        <a href="#industrial-action" class="nav-btn" data-category="集體工業行動">集體工業行動</a>
+        <a href="#leaders" class="nav-btn" data-category="工運領袖故事">工運領袖故事</a>
+        <a href="#organizing" class="nav-btn" data-category="工會組織手法">工會組織手法</a>
+        <a href="#bargaining" class="nav-btn" data-category="集體談判">集體談判</a>
+        <a href="#migrant-workers" class="nav-btn" data-category="外移勞工抗爭">外移勞工抗爭</a>
+        <a href="#china-labor" class="nav-btn" data-category="中國勞工運動">中國勞工運動</a>
+        <a href="#labor-law" class="nav-btn" data-category="勞工法例">勞工法例</a>
+        <a href="#others" class="nav-btn" data-category="其他">其他</a>
+    </div>
+</nav>
+
+<main>
+    <div class="controls">
+        <h2 class="section-title" id="current-category-title">全部文獻</h2>
+        <input type="text" id="search-input" class="search-box" placeholder="搜尋刊物名稱、年份或關鍵字...">
+    </div>
+
+    <div id="doc-list">
+        <!-- 範例 1：集體工業行動 -->
+        <article class="doc-item" data-category="集體工業行動">
+            <div class="doc-meta">
+                <span class="badge">集體工業行動</span>
+                <span>發布年份：2007年</span>
+            </div>
+            <div class="doc-title">紮鐵工人大罷工運動實錄</div>
+            <p class="doc-desc">記錄2007年香港紮鐵工人長達36日罷工的組織過程、談判策略及工運啟示。</p>
+            <a href="pdfs/sample-strike.pdf" class="btn" target="_blank">線上閱讀 / 下載 PDF</a>
+        </article>
+
+        <!-- 範例 2：工會組織手法 -->
+        <article class="doc-item" data-category="工會組織手法">
+            <div class="doc-meta">
+                <span class="badge">工會組織手法</span>
+                <span>發布年份：2010年</span>
+            </div>
+            <div class="doc-title">基層工會組織者實務手冊</div>
+            <p class="doc-desc">涵蓋職場接觸、會員動員、委員會建立及處理資方打壓的實戰指南。</p>
+            <a href="pdfs/sample-organizing.pdf" class="btn" target="_blank">線上閱讀 / 下載 PDF</a>
+        </article>
+
+        <!-- 範例 3：集體談判 -->
+        <article class="doc-item" data-category="集體談判">
+            <div class="doc-meta">
+                <span class="badge">集體談判</span>
+                <span>發布年份：2005年</span>
+            </div>
+            <div class="doc-title">集體談判權與勞資關係策略</div>
+            <p class="doc-desc">分析香港集體談判權廢除後的工會應對策略及國際勞工組織標準。</p>
+            <a href="pdfs/sample-bargaining.pdf" class="btn" target="_blank">線上閱讀 / 下載 PDF</a>
+        </article>
+
+        <!-- 範例 4：外移勞工抗爭 -->
+        <article class="doc-item" data-category="外移勞工抗爭">
+            <div class="doc-meta">
+                <span class="badge">外移勞工抗爭</span>
+                <span>發布年份：2012年</span>
+            </div>
+            <div class="doc-title">在港外籍家庭傭工權益與抗爭紀錄</div>
+            <p class="doc-desc">探討外移勞工的跨國組織經驗、反對中介剝削及爭取同等待遇的運動。</p>
+            <a href="pdfs/sample-migrant.pdf" class="btn" target="_blank">線上閱讀 / 下載 PDF</a>
+        </article>
+
+        <!-- 範例 5：中國勞工運動 -->
+        <article class="doc-item" data-category="中國勞工運動">
+            <div class="doc-meta">
+                <span class="badge">中國勞工運動</span>
+                <span>發布年份：2011年</span>
+            </div>
+            <div class="doc-title">珠三角工廠工人抗爭與集體行動觀察</div>
+            <p class="doc-desc">記錄中國內地製造業工人的維權行動、罷工潮及獨立工會探索。</p>
+            <a href="pdfs/sample-china.pdf" class="btn" target="_blank">線上閱讀 / 下載 PDF</a>
+        </article>
+
+        <!-- 範例 6：勞工法例 -->
+        <article class="doc-item" data-category="勞工法例">
+            <div class="doc-meta">
+                <span class="badge">勞工法例</span>
+                <span>發布年份：2015年</span>
+            </div>
+            <div class="doc-title">《僱傭條例》與工傷賠償勞工維權指南</div>
+            <p class="doc-desc">為前線工友及組織幹事編寫的勞工法例應用手冊及勞資審裁處程序說明。</p>
+            <a href="pdfs/sample-law.pdf" class="btn" target="_blank">線上閱讀 / 下載 PDF</a>
+        </article>
+
+        <!-- 範例 7：工運領袖故事 -->
+        <article class="doc-item" data-category="工運領袖故事">
+            <div class="doc-meta">
+                <span class="badge">工運領袖故事</span>
+                <span>發布年份：2008年</span>
+            </div>
+            <div class="doc-title">走過工運路：前線工會領袖口述歷史</div>
+            <p class="doc-desc">收錄多位資深工會領袖與前線積極分子的訪談，回顧香港工運發展歷程。</p>
+            <a href="pdfs/sample-leaders.pdf" class="btn" target="_blank">線上閱讀 / 下載 PDF</a>
+        </article>
+
+        <!-- 範例 8：其他 -->
+        <article class="doc-item" data-category="其他">
+            <div class="doc-meta">
+                <span class="badge">其他</span>
+                <span>發布年份：2000年</span>
+            </div>
+            <div class="doc-title">職工盟十週年紀念特刊</div>
+            <p class="doc-desc">回顧成立首十年的重要大事記、政策倡議及國際工會交流。</p>
+            <a href="pdfs/sample-others.pdf" class="btn" target="_blank">線上閱讀 / 下載 PDF</a>
+        </article>
+    </div>
+
+    <div id="empty-state" class="empty-state">
+        找不到符合條件的文獻。請嘗試其他分類或搜尋關鍵字。
+    </div>
+</main>
+
+<footer>
+    <div class="footer-content">
+        <p class="disclaimer-title">免責聲明及使用條款 | Disclaimer and Terms of Use</p>
+        <p class="disclaimer-text">
+            本網站所收錄及提供下載之所有歷史文獻、刊物及相關資料，僅供個人進修、自我學習、勞工教育、歷史研究及非牟利知識分享之用。嚴禁任何人士或機構將本網站之任何內容或下載檔案用於轉售、商業用途、廣告宣傳或其他牟利活動。使用者在查閱、下載或分享相關資料時，須自行承擔一切相關責任，並應尊重歷史文獻之完整性及原創脈絡。本網站營運者對資料之詮釋及使用方式不承擔任何法律或經濟責任。
+        </p>
+        <p class="disclaimer-text">
+            All historical documents, publications, and related materials hosted on or downloadable from this website are provided strictly for personal study, self-learning, labor education, historical research, and non-commercial knowledge sharing. Resale, commercial exploitation, advertising, or the pursuit of any financial or commercial interest using any material from this site is strictly prohibited. Users accessing, downloading, or sharing these materials do so at their own discretion and responsibility, and should preserve the integrity and context of the archival records. The site maintainers assume no legal or financial liability arising from how these materials are used or interpreted.
+        </p>
+    </div>
+</footer>
+
+<script>
+    const navButtons = document.querySelectorAll('.nav-btn');
+    const docItems = document.querySelectorAll('.doc-item');
+    const categoryTitle = document.getElementById('current-category-title');
+    const searchInput = document.getElementById('search-input');
+    const emptyState = document.getElementById('empty-state');
+
+    let activeCategory = 'all';
+
+    function filterDocuments() {
+        const keyword = searchInput.value.trim().toLowerCase();
+        let visibleCount = 0;
+
+        docItems.forEach(item => {
+            const itemCategory = item.getAttribute('data-category');
+            const textContent = item.textContent.toLowerCase();
+
+            const matchesCategory = (activeCategory === 'all') || (itemCategory === activeCategory);
+            const matchesKeyword = !keyword || textContent.includes(keyword);
+
+            if (matchesCategory && matchesKeyword) {
+                item.style.display = 'block';
+                visibleCount++;
+            } else {
+                item.style.display = 'none';
+            }
+        });
+
+        emptyState.style.display = visibleCount === 0 ? 'block' : 'none';
+    }
+
+    function setCategoryFromHash() {
+        const hash = window.location.hash || '#all';
+        const targetBtn = Array.from(navButtons).find(btn => btn.getAttribute('href') === hash) || navButtons[0];
+
+        navButtons.forEach(btn => btn.classList.remove('active'));
+        targetBtn.classList.add('active');
+
+        activeCategory = targetBtn.getAttribute('data-category');
+        categoryTitle.textContent = activeCategory === 'all' ? '全部文獻' : activeCategory;
+        filterDocuments();
+    }
+
+    navButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+            searchInput.value = '';
+        });
+    });
+
+    searchInput.addEventListener('input', filterDocuments);
+    window.addEventListener('hashchange', setCategoryFromHash);
+    window.addEventListener('DOMContentLoaded', setCategoryFromHash);
+</script>
+
+</body>
+</html>
