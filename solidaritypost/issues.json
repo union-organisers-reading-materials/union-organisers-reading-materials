@@ -1,16 +1,18 @@
 [
   {
-    "issue": "105",
-    "date": "2018-01",
-    "title": "工盟團結報 第105期",
-    "pdf": "pdfs/issue-105.pdf",
+    "issue": "170",
+    "date": "2021-02",
+    "title": "吳敏兒：放棄只需要一秒 堅持卻需要一世",
+    "tags": ["吳敏兒", "李卓人", "國安法"],
+    "pdf": "https://archive.org/details/001_20261229/170_21%E5%B9%B42%E6%9C%88.pdf",
     "thumb": "thumbs/issue-105.jpg"
   },
   {
     "issue": "104",
     "date": "2017-12",
-    "title": "工盟團結報 第104期",
-    "pdf": "pdfs/issue-104.pdf",
-    "thumb": "thumbs/issue-104.jpg"
+    "title": "標準工時立法進展",
+    "tags": ["標準工時", "立法"],
+    "pdf": "https://example.com/pdfs/issue-104.pdf",
+    "thumb": "https://archive.org/details/170-21-2"
   }
 ]
