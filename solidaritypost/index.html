@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>工盟團結報｜數碼存檔</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; max-width: 1100px; margin: 2rem auto; padding: 0 1rem; color: #222; }
+    .breadcrumb { font-size: 0.9rem; color: #666; margin-bottom: 1rem; }
+    .breadcrumb a { color: #0969da; text-decoration: none; }
+    .breadcrumb a:hover { text-decoration: underline; }
+    .category-badge { display: inline-block; background: #f0f4f8; color: #334155; font-size: 0.8rem; font-weight: 600; padding: 0.25rem 0.6rem; border-radius: 999px; margin-bottom: 0.5rem; }
+    h1 { margin: 0.25rem 0 1.25rem; }
+    .controls { display: flex; gap: 0.75rem; margin-bottom: 1.5rem; flex-wrap: wrap; }
+    input, select { padding: 0.6rem 0.8rem; font-size: 1rem; border: 1px solid #ccc; border-radius: 6px; }
+    input { flex: 1; min-width: 220px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 1.25rem; }
+    .card { border: 1px solid #e5e5e5; border-radius: 8px; overflow: hidden; display: flex; flex-direction: column; background: #fff; text-decoration: none; color: inherit; transition: transform 0.15s; }
+    .card:hover { transform: translateY(-3px); box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+    .card img { width: 100%; height: 250px; object-fit: cover; background: #f4f4f4; }
+    .meta { padding: 0.75rem; font-size: 0.9rem; }
+    .date { color: #666; font-size: 0.8rem; margin-bottom: 0.25rem; }
+    .title { font-weight: 600; line-height: 1.3; }
+    .count { font-size: 0.85rem; color: #666; margin-bottom: 1rem; }
+  </style>
+</head>
+<body>
+  <nav class="breadcrumb">
+    <a href="../index.html">主頁</a> / <span>工盟團結報</span>
+  </nav>
+
+  <span class="category-badge">刊物存檔</span>
+  <h1>工盟團結報</h1>
+
+  <div class="controls">
+    <input type="search" id="search" placeholder="搜尋期數、標題或關鍵字…" />
+    <select id="yearFilter"><option value="">所有年份</option></select>
+  </div>
+  <div class="count" id="count"></div>
+  <div class="grid" id="archive"></div>
+
+  <script>
+    let allIssues = [];
+
+    fetch('issues.json')
+      .then(res => res.json())
+      .then(data => {
+        allIssues = data;
+        populateYears(data);
+        render(data);
+      })
+      .catch(() => {
+        document.getElementById('archive').innerHTML = '<p>未能載入 issues.json，請檢查檔案位置及格式。</p>';
+      });
+
+    function populateYears(data) {
+      const years = [...new Set(data.map(i => i.date.slice(0, 4)))].sort().reverse();
+      const select = document.getElementById('yearFilter');
+      years.forEach(y => {
+        const opt = document.createElement('option');
+        opt.value = y;
+        opt.textContent = y;
+        select.appendChild(opt);
+      });
+    }
+
+    function render(items) {
+      document.getElementById('count').textContent = `顯示 ${items.length} 期`;
+      const container = document.getElementById('archive');
+      container.innerHTML = items.map(item => `
+        <a class="card" href="${item.pdf}" target="_blank" rel="noopener">
+          <img src="${item.thumb}" alt="第${item.issue}期封面" loading="lazy" />
+          <div class="meta">
+            <div class="date">${item.date} · 第 ${item.issue} 期</div>
+            <div class="title">${item.title}</div>
+          </div>
+        </a>
+      `).join('');
+    }
+
+    function filter() {
+      const q = document.getElementById('search').value.toLowerCase();
+      const year = document.getElementById('yearFilter').value;
+      const filtered = allIssues.filter(i => {
+        const matchYear = !year || i.date.startsWith(year);
+        const text = `${i.issue} ${i.date} ${i.title} ${(i.tags || []).join(' ')}`.toLowerCase();
+        return matchYear && text.includes(q);
+      });
+      render(filtered);
+    }
+
+    document.getElementById('search').addEventListener('input', filter);
+    document.getElementById('yearFilter').addEventListener('change', filter);
+  </script>
+</body>
+</html>
