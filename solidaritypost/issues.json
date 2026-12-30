@@ -23,15 +23,22 @@
     "pdf": "https://archive.org/download/001_20261229/168_20%E5%B9%B410%E6%9C%88.pdf",
     "thumb": "https://archive.org/download/168-20-19/__ia_thumb.jpg"
   },
+  {
+    "issue": "132",
+    "date": "2014-10",
+    "title": "一間公屋等足30年",
+    "tags": ["樓奴", "全民老年金", "救生員罷工"],
+    "pdf": "https://archive.org/download/132-14-10/132%E6%9C%9F%2014%E5%B9%B410%E6%9C%88.pdf",
+    "thumb": "https://archive.org/download/132-14-10_202612/__ia_thumb.jpg"
+  },
     {
     "issue": "124",
     "date": "2013-6",
     "title": "碼頭罷工是怎樣鍊成的？",
     "tags": ["碼頭罷工", "社運工會主義", "貧窮線"],
-    "pdf": "https://archive.org/download/001_20261229/124_13%E5%B9%B46%E6%9C%88.pdf",
+    "pdf": "https://archive.org/download/124-13-6_202612/124_13%E5%B9%B46%E6%9C%88.pdf",
     "thumb": "https://archive.org/download/124-13-6/__ia_thumb.jpg"
-  }
-  ,
+  },
     {
     "issue": "91",
     "date": "2007-10",
