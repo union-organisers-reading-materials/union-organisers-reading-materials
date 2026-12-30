@@ -24,11 +24,20 @@
     "thumb": "https://archive.org/download/168-20-19/__ia_thumb.jpg"
   },
     {
-    "issue": "167",
-    "date": "2020-8",
-    "title": "   ",
-    "tags": ["   ", " ", " "],
-    "pdf": "",
-    "thumb": ""
+    "issue": "124",
+    "date": "2013-6",
+    "title": "碼頭罷工是怎樣鍊成的？",
+    "tags": ["碼頭罷工", "社運工會主義", "貧窮線"],
+    "pdf": "https://archive.org/download/001_20261229/124_13%E5%B9%B46%E6%9C%88.pdf",
+    "thumb": "https://archive.org/download/124-13-6/__ia_thumb.jpg"
+  }
+  ,
+    {
+    "issue": "91",
+    "date": "2007-10",
+    "title": "無懼強權與抹黑 全力撐紮鐵工人",
+    "tags": ["紮鐵罷工", "政改綠皮書", "公平奧運"],
+    "pdf": "https://archive.org/download/001_20261229/91%E6%9C%9F%2007%E5%B9%B410%E6%9C%88.pdf",
+    "thumb": "https://archive.org/download/91-07-10_202612/__ia_thumb.jpg"
   }
 ]
